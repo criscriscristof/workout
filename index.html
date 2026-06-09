@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f15" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Street Workout Foundation — Plan treningowy, ściąga i przewodnik techniczny">
+  <title>Street Workout Foundation</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">Street Workout<span class="title-accent"> Foundation</span></h1>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Przełącz motyw">
+        <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="app-main" id="appMain">
+
+    <!-- ═══════════ TAB: PLAN ═══════════ -->
+    <section class="tab-content active" id="tab-plan">
+      <!-- Warmup -->
+      <div class="section-card">
+        <div class="section-header" onclick="toggleSection(this)">
+          <span class="section-icon">🔥</span>
+          <span class="section-title">Rozgrzewka <span class="section-sub">10 min — przed każdym treningiem</span></span>
+          <span class="chevron">›</span>
+        </div>
+        <div class="section-body">
+          <div class="warmup-grid">
+            <div class="warmup-item"><span class="warmup-tag">W1</span> Nadgarstki (kręgi, fleksja/ekstensja) <span class="warmup-time">2 min</span></div>
+            <div class="warmup-item"><span class="warmup-tag">W2</span> Shoulder dislocates (kij/guma) <span class="warmup-time">2×10</span></div>
+            <div class="warmup-item"><span class="warmup-tag">W3</span> Dead hang (bierny zwis) <span class="warmup-time">2×20-30s</span></div>
+            <div class="warmup-item"><span class="warmup-tag">W4</span> Cat-cow + thoracic rotations <span class="warmup-time">1 min</span></div>
+            <div class="warmup-item"><span class="warmup-tag">W5</span> Band pull-aparts <span class="warmup-time">2×12</span></div>
+          </div>
+          <div class="alert alert-warn">⚠️ Rozgrzewka nadgarstków jest obowiązkowa przed planche leans i L-sitem.</div>
+        </div>
+      </div>
+
+      <!-- Weekly Schedule -->
+      <div class="section-card">
+        <div class="section-header" onclick="toggleSection(this)">
+          <span class="section-icon">📅</span>
+          <span class="section-title">Rozkład Tygodnia</span>
+          <span class="chevron">›</span>
+        </div>
+        <div class="section-body">
+          <div class="week-grid">
+            <div class="week-day active-day"><span class="day-name">Pon</span><span class="day-badge badge-a">A</span><span class="day-rpe">RPE 7-8</span></div>
+            <div class="week-day rest-day"><span class="day-name">Wt</span><span class="day-info">Odpoczynek / stretching</span></div>
+            <div class="week-day skill-day"><span class="day-name">Śr</span><span class="day-info">Opcja: handstand + dead hangs</span><span class="day-rpe">RPE 4-5</span></div>
+            <div class="week-day active-day"><span class="day-name">Czw</span><span class="day-badge badge-b">B</span><span class="day-rpe">RPE 7-8</span></div>
+            <div class="week-day rest-day"><span class="day-name">Pt</span><span class="day-info">Odpoczynek</span></div>
+            <div class="week-day skill-day"><span class="day-name">Sob</span><span class="day-info">Opcja: skill day</span><span class="day-rpe">RPE 4-5</span></div>
+            <div class="week-day rest-day"><span class="day-name">Nd</span><span class="day-info">Pełny odpoczynek</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progression -->
+      <div class="section-card">
+        <div class="section-header" onclick="toggleSection(this)">
+          <span class="section-icon">📈</span>
+          <span class="section-title">Metody Progresji</span>
+          <span class="chevron">›</span>
+        </div>
+        <div class="section-body">
+          <div class="progression-list">
+            <div class="prog-item"><span class="prog-type">Sztanga / hantle</span><span class="prog-method">dolna powt. → górna → +2.5 kg → powtórz</span></div>
+            <div class="prog-item"><span class="prog-type">Podciąganie</span><span class="prog-method">Faza 1 (negatywy) → Faza 2 (cluster) → Faza 3 (obciążone)</span></div>
+            <div class="prog-item"><span class="prog-type">Dipy</span><span class="prog-method">BW do 3×10 → dodaj 2.5 kg → powtórz</span></div>
+            <div class="prog-item"><span class="prog-type">Izometryki</span><span class="prog-method">3×10s → 3×15s → 3×20s → 3×30s → trudniejsza wersja</span></div>
+            <div class="prog-item"><span class="prog-type">Planche lean</span><span class="prog-method">Małe pochylenie → większe → tuck planche</span></div>
+            <div class="prog-item"><span class="prog-type">Front lever</span><span class="prog-method">Tuck → Adv. tuck → Straddle → Full</span></div>
+            <div class="prog-item"><span class="prog-type">Dragon flag</span><span class="prog-method">Tuck neg. → tuck full → single leg → full</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pull-up Protocol -->
+      <div class="section-card highlight-card">
+        <div class="section-header" onclick="toggleSection(this)">
+          <span class="section-icon">🪜</span>
+          <span class="section-title">Progresja Podciągań <span class="section-sub">Priorytet #1</span></span>
+          <span class="chevron">›</span>
+        </div>
+        <div class="section-body">
+          <div class="phase-card">
+            <div class="phase-header"><span class="phase-badge current">Faza 1</span> Budowanie do 5 podciągań</div>
+            <div class="phase-methods">
+              <div class="method"><strong>Negatywy (5s)</strong> — Podskocz, opuszczaj 5s. 4×4-6</div>
+              <div class="method"><strong>Band-assisted</strong> — Guma na drążku, pełne powtórzenia</div>
+              <div class="method"><strong>Australian PU</strong> — Wiosłowanie odwrócone, dodatkowa objętość</div>
+              <div class="method"><strong>Greasing the groove</strong> — 1 powt. co godzinę w dni wolne</div>
+            </div>
+            <div class="phase-test">Test: 4×6 negatywów z 5s → próba pełnego podciągnięcia</div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-header"><span class="phase-badge">Faza 2</span> Budowanie do 10 podciągań</div>
+            <div class="phase-methods">
+              <div class="method"><strong>Cluster sets</strong> — 2-3 powt. → 15s → 2-3 powt. → 15s. Łącznie 5-8 × 4 serie</div>
+              <div class="method"><strong>Standard</strong> — 4-5×5, progresuj do 4-5×8</div>
+            </div>
+            <div class="phase-unlock">🔓 Odblokuj: PPPU, tuck front lever</div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-header"><span class="phase-badge">Faza 3</span> Podciągania obciążone</div>
+            <div class="phase-methods">
+              <div class="method"><strong>Weighted pull-ups</strong> — Pas + obciążenie. 4×5-8, +1.25-2.5 kg</div>
+              <div class="method"><strong>High pull-ups</strong> — Klatka do drążka (prep na muscle-up)</div>
+            </div>
+            <div class="phase-test">Cel: +50% masy ciała. Muscle-up w zasięgu.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Important Rules -->
+      <div class="section-card">
+        <div class="section-header" onclick="toggleSection(this)">
+          <span class="section-icon">⚠️</span>
+          <span class="section-title">Ważne Zasady</span>
+          <span class="chevron">›</span>
+        </div>
+        <div class="section-body">
+          <div class="rules-list">
+            <div class="rule"><span class="rule-num">1</span> <strong>Podciągania = priorytet #1.</strong> Dopóki nie 10, nie myśl o muscle-up.</div>
+            <div class="rule"><span class="rule-num">2</span> <strong>Forma > objętość.</strong> 1 czyste > 5 z kipem. Tempo 5s w negatywach.</div>
+            <div class="rule"><span class="rule-num">3</span> <strong>Straight-arm strength = czas.</strong> Ścięgna adaptują się 3x wolniej niż mięśnie.</div>
+            <div class="rule"><span class="rule-num">4</span> <strong>Handstand = umiejętność.</strong> Ćwicz często i krótko, nigdy do awarii.</div>
+            <div class="rule"><span class="rule-num">5</span> <strong>Dead hangs codziennie.</strong> 2×30s. Chwyt, barki, ścięgna łokci.</div>
+            <div class="rule"><span class="rule-num">6</span> <strong>Nie pomijaj core.</strong> Hollow i L-sit to fundamenty planche i FL.</div>
+            <div class="rule"><span class="rule-num">7</span> <strong>Odblokuj stopniowo.</strong> System 🔓 wskazuje gotowość.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB: TRENING A ═══════════ -->
+    <section class="tab-content" id="tab-a">
+      <div class="training-header training-a">
+        <span class="training-badge badge-a">A</span>
+        <div>
+          <h2 class="training-title">Trening A</h2>
+          <p class="training-sub">Przysiad + Push + Horizontal Pull + Straight-Arm</p>
+        </div>
+        <div class="training-stats">
+          <span>~22-25 serii</span>
+          <span>65-75 min</span>
+        </div>
+      </div>
+
+      <!-- Workout mode toggle -->
+      <div class="workout-controls" id="workoutControlsA">
+        <button class="workout-start-btn" id="startBtnA" onclick="toggleWorkoutMode('a')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          <span>Rozpocznij trening</span>
+        </button>
+      </div>
+
+      <h3 class="group-label">💪 Część Główna</h3>
+      <div class="exercises-list" id="exercisesA"></div>
+
+      <h3 class="group-label">🧱 Core & Skill</h3>
+      <div class="exercises-list" id="coreA"></div>
+
+      <!-- Save workout button (hidden until workout mode) -->
+      <div class="workout-save-area" id="saveAreaA" style="display:none">
+        <button class="workout-save-btn" onclick="saveWorkout('a')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Zapisz trening
+        </button>
+        <button class="workout-cancel-btn" onclick="toggleWorkoutMode('a')">Anuluj</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB: TRENING B ═══════════ -->
+    <section class="tab-content" id="tab-b">
+      <div class="training-header training-b">
+        <span class="training-badge badge-b">B</span>
+        <div>
+          <h2 class="training-title">Trening B</h2>
+          <p class="training-sub">RDL + Pull + Push + Lever Progressions</p>
+        </div>
+        <div class="training-stats">
+          <span>~24-27 serii</span>
+          <span>65-75 min</span>
+        </div>
+      </div>
+
+      <div class="workout-controls" id="workoutControlsB">
+        <button class="workout-start-btn" id="startBtnB" onclick="toggleWorkoutMode('b')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          <span>Rozpocznij trening</span>
+        </button>
+      </div>
+
+      <h3 class="group-label">💪 Część Główna</h3>
+      <div class="exercises-list" id="exercisesB"></div>
+
+      <h3 class="group-label">🧱 Core & Skill</h3>
+      <div class="exercises-list" id="coreB"></div>
+
+      <div class="alert alert-info" style="margin-top:16px">
+        💡 <strong>Przed PPPU</strong> (punkt 6): pompki klasyczne 3×10-15. PPPU odblokuj przy 5+ podciąganiach.
+      </div>
+
+      <div class="workout-save-area" id="saveAreaB" style="display:none">
+        <button class="workout-save-btn" onclick="saveWorkout('b')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Zapisz trening
+        </button>
+        <button class="workout-cancel-btn" onclick="toggleWorkoutMode('b')">Anuluj</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB: POSTĘP ═══════════ -->
+    <section class="tab-content" id="tab-progress">
+      <!-- Sub-tabs for milestones vs history -->
+      <div class="progress-tabs">
+        <button class="progress-tab active" onclick="switchProgressTab('milestones', this)">🎯 Kamienie Milowe</button>
+        <button class="progress-tab" onclick="switchProgressTab('history', this)">📋 Historia Treningów</button>
+      </div>
+
+      <!-- Milestones -->
+      <div class="progress-panel active" id="panel-milestones">
+        <p class="progress-sub">Dotknij, aby zaznaczyć osiągnięte cele</p>
+
+        <div class="milestone-group">
+          <h3 class="milestone-group-title">Podciągania</h3>
+          <div class="milestones" id="milestones-pullups"></div>
+        </div>
+        <div class="milestone-group">
+          <h3 class="milestone-group-title">Front Lever</h3>
+          <div class="milestones" id="milestones-fl"></div>
+        </div>
+        <div class="milestone-group">
+          <h3 class="milestone-group-title">Planche</h3>
+          <div class="milestones" id="milestones-planche"></div>
+        </div>
+        <div class="milestone-group">
+          <h3 class="milestone-group-title">Muscle-Up</h3>
+          <div class="milestones" id="milestones-mu"></div>
+        </div>
+        <div class="milestone-group">
+          <h3 class="milestone-group-title">Inne</h3>
+          <div class="milestones" id="milestones-other"></div>
+        </div>
+      </div>
+
+      <!-- Workout History -->
+      <div class="progress-panel" id="panel-history">
+        <div id="workoutHistory"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rest Timer Overlay -->
+  <div class="timer-overlay" id="timerOverlay">
+    <div class="timer-card">
+      <div class="timer-display" id="timerDisplay">00:00</div>
+      <div class="timer-label" id="timerLabel">Przerwa</div>
+      <div class="timer-presets">
+        <button class="timer-btn" onclick="startTimer(45)">45s</button>
+        <button class="timer-btn" onclick="startTimer(60)">60s</button>
+        <button class="timer-btn active" onclick="startTimer(90)">90s</button>
+        <button class="timer-btn" onclick="startTimer(120)">2 min</button>
+        <button class="timer-btn" onclick="startTimer(180)">3 min</button>
+      </div>
+      <button class="timer-close" onclick="closeTimer()">✕</button>
+    </div>
+  </div>
+
+  <!-- Exercise Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="plan" onclick="switchTab('plan')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+      <span>Plan</span>
+    </button>
+    <button class="nav-btn" data-tab="a" onclick="switchTab('a')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">A</text></svg>
+      <span>Trening A</span>
+    </button>
+    <button class="nav-btn timer-nav" data-action="timer" onclick="openTimer()">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M12 5V3"/><path d="M10 3h4"/></svg>
+      <span>Timer</span>
+    </button>
+    <button class="nav-btn" data-tab="b" onclick="switchTab('b')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" stroke="none">B</text></svg>
+      <span>Trening B</span>
+    </button>
+    <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span>Postęp</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
